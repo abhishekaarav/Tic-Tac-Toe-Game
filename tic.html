@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="tic.css">
+</head>
+
+<body>
+
+<div class="main-container">
+
+  <div class="left-panel">
+
+    <h1>TIC TAC TOE</h1>
+    <div class="subtitle">Classic Strategy Game</div>
+
+
+    <div class="player-setup" id="player-setup">
+      <div class="input-group">
+        <label for="player-x-name">Player X Name</label>
+        <input type="text" id="player-x-name" placeholder="Enter name for X" maxlength="15">
+      </div>
+      <div class="input-group">
+        <label for="player-o-name">Player O Name</label>
+        <input type="text" id="player-o-name" placeholder="Enter name for O" maxlength="15">
+      </div>
+      <button class="btn btn-primary" id="start-game-btn">
+        <span>🎮</span> Start Game
+      </button>
+      <div class="error-message" id="error-message"></div>
+    </div>
+
+    <div class="game-status-section" id="game-status-section" style="display: none;">
+      
+      <div class="game-info">
+        <span class="turn-indicator" id="turn-indicator"></span>
+        <span id="turn-text">Waiting to start...</span>
+      </div>
+
+      <div class="probability-box">
+        <h3>📊 Win Prediction</h3>
+        <div class="probability-bars">
+          <div class="prob-item">
+            <div class="prob-label">
+              <span id="prob-x-label">Player X</span>
+              <span id="prob-x-value">50%</span>
+            </div>
+            <div class="prob-bar">
+              <div class="prob-fill prob-fill-x" id="prob-x-bar" style="width: 50%"></div>
+            </div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-label">
+              <span id="prob-o-label">Player O</span>
+              <span id="prob-o-value">50%</span>
+            </div>
+            <div class="prob-bar">
+              <div class="prob-fill prob-fill-o" id="prob-o-bar" style="width: 50%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-board">
+        <div class="score score-x">
+          <div class="score-icon">✖️</div>
+          <div class="score-details">
+            <span class="score-label" id="label-x">Player X</span>
+            <span class="score-value" id="score-x">0</span>
+          </div>
+        </div>
+
+        <div class="score score-draw">
+          <div class="score-icon">🤝</div>
+          <div class="score-details">
+            <span class="score-label">Draws</span>
+            <span class="score-value" id="score-draw">0</span>
+          </div>
+        </div>
+
+        <div class="score score-o">
+          <div class="score-icon">⭕</div>
+          <div class="score-details">
+            <span class="score-label" id="label-o">Player O</span>
+            <span class="score-value" id="score-o">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-reset" id="reset-btn">
+          <span>🔄</span> Reset Round
+        </button>
+        <button class="btn btn-secondary" id="change-players-btn">
+          <span>👥</span> Change Players
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="board-container">
+    <div class="board-wrapper" id="board-wrapper">
+      <div class="board-locked-overlay" id="board-locked">
+        <div class="locked-content">
+          <div class="lock-icon">🔒</div>
+          <p>Enter player names to unlock the board</p>
+        </div>
+      </div>
+      <div class="board" id="board">
+        <button class="cell" data-index="0" disabled></button>
+        <button class="cell" data-index="1" disabled></button>
+        <button class="cell" data-index="2" disabled></button>
+        <button class="cell" data-index="3" disabled></button>
+        <button class="cell" data-index="4" disabled></button>
+        <button class="cell" data-index="5" disabled></button>
+        <button class="cell" data-index="6" disabled></button>
+        <button class="cell" data-index="7" disabled></button>
+        <button class="cell" data-index="8" disabled></button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="message-overlay" id="message-overlay">
+  <div class="message-box">
+    <div class="message-icon" id="message-icon">🏆</div>
+    <div class="message-text" id="message-text">Player Wins!</div>
+    <div class="message-subtext" id="message-subtext">Congratulations!</div>
+    <div class="message-actions">
+      <button class="btn btn-primary" id="play-again-btn">
+        <span>▶️</span> Play Again
+      </button>
+      <button class="btn btn-secondary" id="new-players-btn">
+        <span>👥</span> New Players
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="tic.js"></script>
+
+</body>
+</html>
